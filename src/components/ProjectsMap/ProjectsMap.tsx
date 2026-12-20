@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import TextLine from "@/components/TextLine/TextLine";
 import { Project } from "@/interfaces/project";
+import Script from "next/script";
 import "./ProjectsMap.scss";
 
 declare global {
@@ -99,31 +100,37 @@ const ProjectsMap = ({ projects }: ProjectsMapProps) => {
 	}, []);
 
 	return (
-		<section className="projects-map" id="mapa-projektu">
-			<h2 className="projects-map__title">
-				<TextLine>Realizované projekty na mapě</TextLine>
-			</h2>
-			<div className="map-container">
-				<div id="map"></div>
-				<div className="container">
-					{projects.map((project, index) => {
-						return (
-							<div
-								key={index}
-								className="info-container"
-								data-title={project.name}
-							>
-								<img src={project.img[0]} alt="" loading="lazy" />
-								<div className="info-container__details">
-									<p>{project.name}</p>
-									<p>{project.address ?? project.inProcess}</p>
+		<>
+			<Script
+				src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&loading=async`}
+				strategy="afterInteractive"
+			/>
+			<section className="projects-map" id="mapa-projektu">
+				<h2 className="projects-map__title">
+					<TextLine>Realizované projekty na mapě</TextLine>
+				</h2>
+				<div className="map-container">
+					<div id="map"></div>
+					<div className="container">
+						{projects.map((project, index) => {
+							return (
+								<div
+									key={index}
+									className="info-container"
+									data-title={project.name}
+								>
+									<img src={project.img[0]} alt="" loading="lazy" />
+									<div className="info-container__details">
+										<p>{project.name}</p>
+										<p>{project.address ?? project.inProcess}</p>
+									</div>
 								</div>
-							</div>
-						);
-					})}
+							);
+						})}
+					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		</>
 	);
 };
 
