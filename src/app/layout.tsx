@@ -1,5 +1,6 @@
 import { Montserrat } from "next/font/google";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Header from "../components/layout/Header/Header";
 import ScrollToTop from "../utils/ScrollToTop";
 import Footer from "../components/layout/Footer/Footer";
@@ -32,6 +33,7 @@ export default function RootLayout({
 				<Header />
 				{children}
 				<Footer />
+				<Analytics />
 			</body>
 		</html>
 	);
